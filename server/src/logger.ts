@@ -26,7 +26,6 @@ const colors = {
   debug: "white",
 };
 
-// eslint-disable-next-line unicorn/no-top-level-side-effects
 winston.addColors(colors);
 
 const stdoutLogger = winston.createLogger({
@@ -53,11 +52,9 @@ const warning = (message: string) => {
 };
 
 const error = (message: string, error_?: unknown) => {
-  if (error_ instanceof Error) {
-    stdoutLogger.error(message, { message: `: ${error_.message}` });
-  } else {
-    stdoutLogger.error(message, { message: `: ${error_}` });
-  }
+  stdoutLogger.error(message, {
+    message: `: ${error_ instanceof Error ? error_.message : error_}`,
+  });
 };
 
 const vanligFormat =
